@@ -1,0 +1,832 @@
+{
+  "Новосибирск, ул. Шевченко, 31а": {
+    "name": "Центр «Здравица»",
+    "doctors": [
+      [
+        "Иринчинова (Халюева) Адиса Алексеевна",
+        "Невролог",
+        "https://www.zdravitsa.ru/services/napravleniya/nevrologiya/nevrolog/"
+      ],
+      [
+        "Киселева (Егорова) Елена Борисовна",
+        "Невролог",
+        "https://www.zdravitsa.ru/services/napravleniya/nevrologiya/nevrolog/"
+      ],
+      [
+        "Тартынова Татьяна Сергеевна",
+        "Невролог",
+        "https://www.zdravitsa.ru/services/napravleniya/nevrologiya/nevrolog/"
+      ],
+      [
+        "Обут Елена Тимофеевна",
+        "Терапевт",
+        "https://www.zdravitsa.ru/services/napravleniya/terapiya/terapevt/"
+      ],
+      [
+        "Полежаева Татьяна Михайловна",
+        "Терапевт",
+        "https://www.zdravitsa.ru/services/napravleniya/terapiya/terapevt/"
+      ],
+      [
+        "Березовская Ольга Сергеевна",
+        "Врач превентивной медицины",
+        "https://www.zdravitsa.ru/services/napravleniya/terapiya/terapevt/"
+      ],
+      [
+        "Филоненко Ольга Алексеевна",
+        "Врач превентивной медицины",
+        "https://www.zdravitsa.ru/services/napravleniya/terapiya/terapevt/"
+      ],
+      [
+        "Якасов Николай Васильевич",
+        "Колопроктолог",
+        "https://www.zdravitsa.ru/services/napravleniya/khirurg/"
+      ],
+      [
+        "Груздин Евгений Владимирович",
+        "Онколог",
+        "https://www.zdravitsa.ru/services/napravleniya/khirurg/"
+      ],
+      [
+        "Дергилёв Михаил Борисович",
+        "Травматолог-ортопед",
+        "https://www.zdravitsa.ru/services/napravleniya/khirurg/"
+      ]
+    ]
+  },
+  "Новосибирск, ул. Серебренниковская, 42": {
+    "name": "Городская клиническая поликлиника № 1",
+    "doctors": [
+      [
+        "Безродный Илья Владимирович",
+        "Мануальный терапевт",
+        "https://prodoctorov.ru/novosibirsk/lpu/21868-gorodskaya-poliklinika-1/vrachi/"
+      ],
+      [
+        "Новотный Денис Александрович",
+        "Невролог",
+        "https://prodoctorov.ru/novosibirsk/lpu/21868-gorodskaya-poliklinika-1/vrachi/"
+      ],
+      [
+        "Чернявская Анна Евгеньевна",
+        "Эндокринолог",
+        "https://prodoctorov.ru/novosibirsk/lpu/21868-gorodskaya-poliklinika-1/vrachi/"
+      ],
+      [
+        "Беднарский Сергей Олегович",
+        "Уролог",
+        "https://prodoctorov.ru/novosibirsk/lpu/21868-gorodskaya-poliklinika-1/vrachi/"
+      ],
+      [
+        "Дорош Наталья Викторовна",
+        "Физиотерапевт",
+        "https://prodoctorov.ru/novosibirsk/lpu/21868-gorodskaya-poliklinika-1/vrachi/"
+      ]
+    ]
+  },
+  "Новосибирск, ул. Воеводского, 18": {
+    "name": "Клиника «Санитас»",
+    "doctors": [
+      [
+        "Касумов Виктор Владимирович",
+        "Гастроэнтеролог",
+        "https://prodoctorov.ru/novosibirsk/lpu/110030-klinika-sanitas-na-voevodskogo/vrachi/"
+      ],
+      [
+        "Палапа Светлана Викторовна",
+        "Эндокринолог",
+        "https://prodoctorov.ru/novosibirsk/lpu/110030-klinika-sanitas-na-voevodskogo/vrachi/"
+      ],
+      [
+        "Холодков Николай Иванович",
+        "Врач физической и реабилитационной медицины (ФРМ)",
+        "https://prodoctorov.ru/novosibirsk/lpu/110030-klinika-sanitas-na-voevodskogo/vrachi/"
+      ],
+      [
+        "Терентьева Алла Анатольевна",
+        "Невролог",
+        "https://prodoctorov.ru/novosibirsk/lpu/110030-klinika-sanitas-na-voevodskogo/vrachi/"
+      ],
+      [
+        "Валинурова Ирина Валерьевна",
+        "Дерматолог",
+        "https://prodoctorov.ru/novosibirsk/lpu/110030-klinika-sanitas-na-voevodskogo/vrachi/"
+      ]
+    ]
+  },
+  "Новосибирск, ул. Московская, 89": {
+    "name": "Городская поликлиника № 2",
+    "doctors": [
+      [
+        "Старикова Айгуль Хайдаровна",
+        "Врач УЗИ",
+        "https://prodoctorov.ru/novosibirsk/lpu/21862-gorodskaya-poliklinika-2/vrachi/"
+      ],
+      [
+        "Яцура Елизавета Сергеевна",
+        "Кардиолог",
+        "https://prodoctorov.ru/novosibirsk/lpu/21862-gorodskaya-poliklinika-2/vrachi/"
+      ],
+      [
+        "Боровикова Анастасия Александровна",
+        "Хирург",
+        "https://prodoctorov.ru/novosibirsk/lpu/21862-gorodskaya-poliklinika-2/vrachi/"
+      ],
+      [
+        "Асланова Хадиджа Раминовна",
+        "Невролог",
+        "https://prodoctorov.ru/novosibirsk/lpu/21862-gorodskaya-poliklinika-2/vrachi/"
+      ],
+      [
+        "Трипельгорн Александра Николаевна",
+        "Кардиолог",
+        "https://prodoctorov.ru/novosibirsk/lpu/21862-gorodskaya-poliklinika-2/vrachi/"
+      ],
+      [
+        "Мусурманкулова Динара Альбертовна",
+        "Педиатр",
+        "https://prodoctorov.ru/novosibirsk/lpu/21862-gorodskaya-poliklinika-2/vrachi/"
+      ]
+    ]
+  },
+  "Новосибирск, Красный проспект, 323": {
+    "name": "Центр «Здравица»",
+    "doctors": [
+      [
+        "Громова Елена Алексеевна",
+        "Невролог",
+        "https://www.zdravitsa.ru/services/napravleniya/nevrologiya/nevrolog/"
+      ],
+      [
+        "Распопина Алиса Игоревна",
+        "Невролог",
+        "https://www.zdravitsa.ru/services/napravleniya/nevrologiya/nevrolog/"
+      ],
+      [
+        "Шутович Евгения Игоревна",
+        "Гастроэнтеролог",
+        "https://www.zdravitsa.ru/services/napravleniya/terapiya/terapevt/"
+      ],
+      [
+        "Аманатова Ирина Сергеевна",
+        "Кардиолог",
+        "https://www.zdravitsa.ru/services/napravleniya/terapiya/terapevt/"
+      ]
+    ]
+  },
+  "Новосибирск, ул. Ульяновская, 1": {
+    "name": "Городская клиническая поликлиника № 7",
+    "doctors": [
+      [
+        "Писарева Татьяна Юрьевна",
+        "Невролог",
+        "https://prodoctorov.ru/novosibirsk/lpu/21861-gorodskaya-poliklinika-7/vrachi/"
+      ],
+      [
+        "Фатеева Эвелина Константиновна",
+        "Терапевт",
+        "https://prodoctorov.ru/novosibirsk/lpu/21861-gorodskaya-poliklinika-7/vrachi/"
+      ],
+      [
+        "Горностаева Елена Сергеевна",
+        "Эндокринолог",
+        "https://prodoctorov.ru/novosibirsk/lpu/21861-gorodskaya-poliklinika-7/vrachi/"
+      ],
+      [
+        "Назина Марина Алексеевна",
+        "Рентгенолог",
+        "https://prodoctorov.ru/novosibirsk/lpu/21861-gorodskaya-poliklinika-7/vrachi/"
+      ],
+      [
+        "Губко Юлия Викторовна",
+        "Гастроэнтеролог",
+        "https://prodoctorov.ru/novosibirsk/lpu/21861-gorodskaya-poliklinika-7/vrachi/"
+      ],
+      [
+        "Устинова Анастасия Валерьевна",
+        "Детский невролог",
+        "https://prodoctorov.ru/novosibirsk/lpu/21861-gorodskaya-poliklinika-7/vrachi/"
+      ]
+    ]
+  },
+  "Новосибирск, проспект Димитрова, 7": {
+    "name": "Лечебно-диагностический центр «Авиценна»",
+    "doctors": [
+      [
+        "Холтобин Денис Петрович",
+        "Уролог",
+        "https://prodoctorov.ru/novosibirsk/lpu/42737-detskaya-avicenna-na-dimitrova/vrachi/"
+      ],
+      [
+        "Москаленко Ирина Викторовна",
+        "Кардиолог",
+        "https://prodoctorov.ru/novosibirsk/lpu/42737-detskaya-avicenna-na-dimitrova/vrachi/"
+      ],
+      [
+        "Карпович Наталия Александровна",
+        "Гастроэнтеролог",
+        "https://prodoctorov.ru/novosibirsk/lpu/42737-detskaya-avicenna-na-dimitrova/vrachi/"
+      ],
+      [
+        "Мелиди Евстафий Георгиевич",
+        "Нейрохирург",
+        "https://prodoctorov.ru/novosibirsk/lpu/42737-detskaya-avicenna-na-dimitrova/vrachi/"
+      ],
+      [
+        "Маслова Екатерина Вячеславовна",
+        "Дерматолог",
+        "https://prodoctorov.ru/novosibirsk/lpu/42737-detskaya-avicenna-na-dimitrova/vrachi/"
+      ],
+      [
+        "Ким Денис Александрович",
+        "Абдоминальный хирург",
+        "https://prodoctorov.ru/novosibirsk/lpu/42737-detskaya-avicenna-na-dimitrova/vrachi/"
+      ]
+    ]
+  },
+  "Новосибирск, ул. Герцена, 11": {
+    "name": "Городская клиническая поликлиника № 13",
+    "doctors": [
+      [
+        "Дробязгин Евгений Александрович",
+        "Эндоскопист",
+        "https://prodoctorov.ru/novosibirsk/lpu/20391-gorodskaya-poliklinika-13/vrachi/"
+      ],
+      [
+        "Зырянова Олеся Сергеевна",
+        "Терапевт",
+        "https://prodoctorov.ru/novosibirsk/lpu/20391-gorodskaya-poliklinika-13/vrachi/"
+      ],
+      [
+        "Бережко Наталья Сергеевна",
+        "Невролог",
+        "https://prodoctorov.ru/novosibirsk/lpu/20391-gorodskaya-poliklinika-13/vrachi/"
+      ],
+      [
+        "Гусева Ольга Николаевна",
+        "Гастроэнтеролог",
+        "https://prodoctorov.ru/novosibirsk/lpu/20391-gorodskaya-poliklinika-13/vrachi/"
+      ],
+      [
+        "Бекчанов Джалалбек Икрамджанович",
+        "Гастроэнтеролог",
+        "https://prodoctorov.ru/novosibirsk/lpu/20391-gorodskaya-poliklinika-13/vrachi/"
+      ],
+      [
+        "Казаков Шавкат Шухратович",
+        "Уролог",
+        "https://prodoctorov.ru/novosibirsk/lpu/20391-gorodskaya-poliklinika-13/vrachi/"
+      ]
+    ]
+  },
+  "Новосибирск, ул. Державина, 28": {
+    "name": "Центр «Здравица»",
+    "doctors": [
+      [
+        "Плетнёва Наталья Геннадьевна",
+        "Невролог",
+        "https://www.zdravitsa.ru/services/napravleniya/nevrologiya/nevrolog/"
+      ],
+      [
+        "Федорова Кристина Олеговна",
+        "Дементолог",
+        "https://www.zdravitsa.ru/services/napravleniya/nevrologiya/nevrolog/"
+      ],
+      [
+        "Михеева Татьяна Сергеевна",
+        "Дементолог",
+        "https://www.zdravitsa.ru/services/napravleniya/nevrologiya/nevrolog/"
+      ],
+      [
+        "Воронцова Елена Сергеевна",
+        "Гастроэнтеролог",
+        "https://www.zdravitsa.ru/services/napravleniya/terapiya/terapevt/"
+      ],
+      [
+        "Цветикова Мария Николаевна",
+        "Ревматолог",
+        "https://www.zdravitsa.ru/services/napravleniya/terapiya/terapevt/"
+      ],
+      [
+        "Козырицкая Ольга Николаевна",
+        "Терапевт",
+        "https://www.zdravitsa.ru/services/napravleniya/terapiya/terapevt/"
+      ],
+      [
+        "Домрачева Елена Николаевна",
+        "Гастроэнтеролог",
+        "https://www.zdravitsa.ru/services/napravleniya/terapiya/terapevt/"
+      ]
+    ]
+  },
+  "Новосибирск, ул. Демакова, 2": {
+    "name": "Городская поликлиника № 14",
+    "doctors": [
+      [
+        "Нуридинов Рустамджон Рахимджонович",
+        "Травматолог",
+        "https://prodoctorov.ru/novosibirsk/lpu/21816-gorodskaya-poliklinika-14/vrachi/"
+      ],
+      [
+        "Байжигитова Адель Армановна",
+        "Терапевт",
+        "https://prodoctorov.ru/novosibirsk/lpu/21816-gorodskaya-poliklinika-14/vrachi/"
+      ],
+      [
+        "Антипенко Анатолий Георгиевич",
+        "Хирург",
+        "https://prodoctorov.ru/novosibirsk/lpu/21816-gorodskaya-poliklinika-14/vrachi/"
+      ],
+      [
+        "Дорофеева Ангелина Владимировна",
+        "Терапевт",
+        "https://prodoctorov.ru/novosibirsk/lpu/21816-gorodskaya-poliklinika-14/vrachi/"
+      ],
+      [
+        "Камкина Людмила Эдуардовна",
+        "Врач УЗИ",
+        "https://prodoctorov.ru/novosibirsk/lpu/21816-gorodskaya-poliklinika-14/vrachi/"
+      ],
+      [
+        "Михайленко Юлия Игоревна",
+        "Невролог",
+        "https://prodoctorov.ru/novosibirsk/lpu/21816-gorodskaya-poliklinika-14/vrachi/"
+      ]
+    ]
+  },
+  "Новосибирск, ул. Дуси Ковальчук, 272/1": {
+    "name": "Центр «Здравица»",
+    "doctors": [
+      [
+        "Баяндина Елена Валерьевна",
+        "Невролог",
+        "https://www.zdravitsa.ru/services/napravleniya/nevrologiya/nevrolog/"
+      ],
+      [
+        "Михеева Татьяна Сергеевна",
+        "Дементолог",
+        "https://www.zdravitsa.ru/services/napravleniya/nevrologiya/nevrolog/"
+      ],
+      [
+        "Цветикова Мария Николаевна",
+        "Ревматолог",
+        "https://www.zdravitsa.ru/services/napravleniya/terapiya/terapevt/"
+      ],
+      [
+        "Волкова Евгения Николаевна",
+        "Терапевт",
+        "https://www.zdravitsa.ru/services/napravleniya/terapiya/terapevt/"
+      ],
+      [
+        "Якасов Николай Васильевич",
+        "Колопроктолог",
+        "https://www.zdravitsa.ru/services/napravleniya/khirurg/"
+      ],
+      [
+        "Баштан Алла Юрьевна",
+        "Колопроктолог",
+        "https://www.zdravitsa.ru/services/napravleniya/khirurg/"
+      ]
+    ]
+  },
+  "Новосибирск, ул. Лежена, 5/1": {
+    "name": "Городская поликлиника № 17",
+    "doctors": [
+      [
+        "Руднева Анна Владимировна",
+        "Эндокринолог",
+        "https://prodoctorov.ru/novosibirsk/lpu/21829-gorodskaya-poliklinika-17/vrachi/"
+      ],
+      [
+        "Орлянская Ирина Викторовна",
+        "Функциональный диагност",
+        "https://prodoctorov.ru/novosibirsk/lpu/21829-gorodskaya-poliklinika-17/vrachi/"
+      ],
+      [
+        "Лепетанова Анна Петровна",
+        "Терапевт",
+        "https://prodoctorov.ru/novosibirsk/lpu/21829-gorodskaya-poliklinika-17/vrachi/"
+      ],
+      [
+        "Антонова Александра Алексеевна",
+        "ЛОР",
+        "https://prodoctorov.ru/novosibirsk/lpu/21829-gorodskaya-poliklinika-17/vrachi/"
+      ],
+      [
+        "Рузич Галина Алексеевна",
+        "Хирург",
+        "https://prodoctorov.ru/novosibirsk/lpu/21829-gorodskaya-poliklinika-17/vrachi/"
+      ],
+      [
+        "Харькова Лидия Николаевна",
+        "Невролог",
+        "https://prodoctorov.ru/novosibirsk/lpu/21829-gorodskaya-poliklinika-17/vrachi/"
+      ]
+    ]
+  },
+  "Новосибирск, пл. Карла Маркса, 7": {
+    "name": "Центр «Здравица»",
+    "doctors": [
+      [
+        "Кузнецова Галина Сергеевна",
+        "Невролог",
+        "https://www.zdravitsa.ru/services/napravleniya/nevrologiya/nevrolog/"
+      ],
+      [
+        "Попович Роман Сергеевич",
+        "Детский невролог",
+        "https://www.zdravitsa.ru/services/napravleniya/nevrologiya/nevrolog/"
+      ],
+      [
+        "Первунинская Марина Александровна",
+        "Невролог",
+        "https://www.zdravitsa.ru/services/napravleniya/nevrologiya/nevrolog/"
+      ],
+      [
+        "Шинкарева Наталья Витальевна",
+        "Гастроэнтеролог",
+        "https://www.zdravitsa.ru/services/napravleniya/terapiya/terapevt/"
+      ],
+      [
+        "Стоян Елена Владимировна",
+        "Терапевт",
+        "https://www.zdravitsa.ru/services/napravleniya/terapiya/terapevt/"
+      ],
+      [
+        "Ковалькова Наталья Алексеевна",
+        "Пульмонолог",
+        "https://www.zdravitsa.ru/services/napravleniya/terapiya/terapevt/"
+      ],
+      [
+        "Козырицкая Ольга Николаевна",
+        "Терапевт",
+        "https://www.zdravitsa.ru/services/napravleniya/terapiya/terapevt/"
+      ],
+      [
+        "Смирнова Наталья Игоревна",
+        "Кардиолог",
+        "https://www.zdravitsa.ru/services/napravleniya/terapiya/terapevt/"
+      ],
+      [
+        "Васильева Юлия Сергеевна",
+        "Терапевт",
+        "https://www.zdravitsa.ru/services/napravleniya/terapiya/terapevt/"
+      ],
+      [
+        "Якасов Николай Васильевич",
+        "Колопроктолог",
+        "https://www.zdravitsa.ru/services/napravleniya/khirurg/"
+      ]
+    ]
+  },
+  "Новосибирск, ул. 1905 года, 73": {
+    "name": "Центр «Здравица»",
+    "doctors": [
+      [
+        "Громова Елена Алексеевна",
+        "Невролог",
+        "https://www.zdravitsa.ru/services/napravleniya/nevrologiya/nevrolog/"
+      ],
+      [
+        "Золотых Юлия Юрьевна",
+        "Врач превентивной медицины",
+        "https://www.zdravitsa.ru/services/napravleniya/nevrologiya/nevrolog/"
+      ],
+      [
+        "Полежаева Татьяна Михайловна",
+        "Терапевт",
+        "https://www.zdravitsa.ru/services/napravleniya/terapiya/terapevt/"
+      ],
+      [
+        "Граничная Таисия Александровна",
+        "Диетолог",
+        "https://www.zdravitsa.ru/services/napravleniya/terapiya/terapevt/"
+      ],
+      [
+        "Аманатова Ирина Сергеевна",
+        "Кардиолог",
+        "https://www.zdravitsa.ru/services/napravleniya/terapiya/terapevt/"
+      ],
+      [
+        "Филоненко Ольга Алексеевна",
+        "Врач превентивной медицины",
+        "https://www.zdravitsa.ru/services/napravleniya/terapiya/terapevt/"
+      ],
+      [
+        "Ноговицина Сабина Робертовна",
+        "Врач превентивной медицины",
+        "https://www.zdravitsa.ru/services/napravleniya/terapiya/terapevt/"
+      ]
+    ]
+  },
+  "Барнаул, ул. Балтийская, 4а": {
+    "name": "КДЦ «Добрый доктор»",
+    "doctors": [
+      [
+        "Шаляпин Дмитрий Игоревич",
+        "Проктолог",
+        "https://prodoctorov.ru/barnaul/lpu/2374-dobryy-doktor-konsultacionno-diagnosticheskiy-centr/vrachi/"
+      ]
+    ]
+  },
+  "Барнаул, ул. Петра Сухова, 42": {
+    "name": "КДЦ «Добрый доктор»",
+    "doctors": [
+      [
+        "Матяш Татьяна Васильевна",
+        "Невролог",
+        "https://prodoctorov.ru/barnaul/lpu/45702-dobryy-doktor-na-suhova/vrachi/"
+      ],
+      [
+        "Журавлёва Инна Валерьевна",
+        "Гинеколог",
+        "https://prodoctorov.ru/barnaul/lpu/45702-dobryy-doktor-na-suhova/vrachi/"
+      ],
+      [
+        "Филимонова Ольга Эдуардовна",
+        "Врач УЗИ",
+        "https://prodoctorov.ru/barnaul/lpu/45702-dobryy-doktor-na-suhova/vrachi/"
+      ],
+      [
+        "Ерофеева Наталья Николаевна",
+        "Гастроэнтеролог",
+        "https://prodoctorov.ru/barnaul/lpu/45702-dobryy-doktor-na-suhova/vrachi/"
+      ],
+      [
+        "Моисеенко Римма Борисовна",
+        "Гинеколог",
+        "https://prodoctorov.ru/barnaul/lpu/45702-dobryy-doktor-na-suhova/vrachi/"
+      ],
+      [
+        "Плехов Вадим Владимирович",
+        "Уролог",
+        "https://prodoctorov.ru/barnaul/lpu/45702-dobryy-doktor-na-suhova/vrachi/"
+      ]
+    ]
+  },
+  "Барнаул, ул. Энтузиастов, 33б": {
+    "name": "КДЦ «Добрый доктор»",
+    "doctors": [
+      [
+        "Шалабода Антон Анатольевич",
+        "Проктолог (колопроктолог)",
+        "https://prodoctorov.ru/barnaul/lpu/74662-dobryy-doktor-na-entuziastov/"
+      ],
+      [
+        "Щербакова Алёна Юрьевна",
+        "Врач УЗИ",
+        "https://prodoctorov.ru/barnaul/lpu/74662-dobryy-doktor-na-entuziastov/"
+      ],
+      [
+        "Филиппова Наталья Станиславовна",
+        "Онколог-маммолог",
+        "https://prodoctorov.ru/barnaul/lpu/74662-dobryy-doktor-na-entuziastov/"
+      ],
+      [
+        "Штир Евгения Николаевна",
+        "Хирург",
+        "https://prodoctorov.ru/barnaul/lpu/74662-dobryy-doktor-na-entuziastov/"
+      ],
+      [
+        "Удовиченко Андрей Викторович",
+        "Хирург",
+        "https://prodoctorov.ru/barnaul/lpu/74662-dobryy-doktor-na-entuziastov/"
+      ]
+    ]
+  },
+  "Томск, ул. Котовского, 19": {
+    "name": "Медицинский центр «Здоровье»",
+    "doctors": [
+      [
+        "Лазаренко Феликс Эдуардович",
+        "Эндокринолог",
+        "https://prodoctorov.ru/tomsk/lpu/13123-zdorove-medicinskoe-obedinenie/vrachi/"
+      ],
+      [
+        "Саушкин Станислав Александрович",
+        "Хирург",
+        "https://prodoctorov.ru/tomsk/lpu/13123-zdorove-medicinskoe-obedinenie/vrachi/"
+      ],
+      [
+        "Калинкин Дмитрий Евгеньевич",
+        "Уролог",
+        "https://prodoctorov.ru/tomsk/lpu/13123-zdorove-medicinskoe-obedinenie/vrachi/"
+      ],
+      [
+        "Касьянов Юрий Сергеевич",
+        "Проктолог (колопроктолог)",
+        "https://prodoctorov.ru/tomsk/lpu/13123-zdorove-medicinskoe-obedinenie/vrachi/"
+      ],
+      [
+        "Некрасова Анна Михайловна",
+        "Онколог",
+        "https://prodoctorov.ru/tomsk/lpu/13123-zdorove-medicinskoe-obedinenie/vrachi/"
+      ],
+      [
+        "Ханьжин Максим Сергеевич",
+        "ЛОР",
+        "https://prodoctorov.ru/tomsk/lpu/13123-zdorove-medicinskoe-obedinenie/vrachi/"
+      ]
+    ]
+  },
+  "Томск, ул. Павла Нарановича, 10": {
+    "name": "Врачебная амбулатория «Здоровый Я»",
+    "doctors": [
+      [
+        "Савостьянчик Юлия Сергеевна",
+        "Педиатр",
+        "https://prodoctorov.ru/tomsk/lpu/84203-ambulatoriya-zdorovyy-ya-na-naranovicha/"
+      ],
+      [
+        "Буракова Мария Сергеевна",
+        "Детский гастроэнтеролог",
+        "https://prodoctorov.ru/tomsk/lpu/84203-ambulatoriya-zdorovyy-ya-na-naranovicha/"
+      ],
+      [
+        "Милешина Надежда Александровна",
+        "ЛОР",
+        "https://prodoctorov.ru/tomsk/lpu/84203-ambulatoriya-zdorovyy-ya-na-naranovicha/"
+      ]
+    ]
+  },
+  "Новосибирск, ул. Степная, д. 23": {
+    "name": "Клиника «Эксперт»",
+    "doctors": [
+      [
+        "Ерофеева Ольга Александровна",
+        "Уролог",
+        "https://prodoctorov.ru/novosibirsk/lpu/83371-klinika-ekspert-na-stepnoy/vrachi/"
+      ],
+      [
+        "Зубков Андрей Андреевич",
+        "Хирург",
+        "https://prodoctorov.ru/novosibirsk/lpu/83371-klinika-ekspert-na-stepnoy/vrachi/"
+      ],
+      [
+        "Земцов Геннадий Владиленович",
+        "Проктолог (колопроктолог)",
+        "https://prodoctorov.ru/novosibirsk/lpu/83371-klinika-ekspert-na-stepnoy/vrachi/"
+      ],
+      [
+        "Афанасьев Юрий Андреевич",
+        "Травматолог",
+        "https://prodoctorov.ru/novosibirsk/lpu/83371-klinika-ekspert-na-stepnoy/vrachi/"
+      ],
+      [
+        "Горшков Петр Борисович",
+        "Эндоскопист",
+        "https://prodoctorov.ru/novosibirsk/lpu/83371-klinika-ekspert-na-stepnoy/vrachi/"
+      ]
+    ]
+  },
+  "Новосибирск, Красный проспект, д. 79/1": {
+    "name": "Клиника «Эксперт»",
+    "doctors": [
+      [
+        "Клюева Татьяна Вячеславовна",
+        "Невролог",
+        "https://prodoctorov.ru/novosibirsk/lpu/48130-klinika-mrt-ekspert-na-krasnom/vrachi/"
+      ],
+      [
+        "Либрехт Юрий Николаевич",
+        "Невролог",
+        "https://prodoctorov.ru/novosibirsk/lpu/48130-klinika-mrt-ekspert-na-krasnom/vrachi/"
+      ],
+      [
+        "Кремнева Надежда Ивановна",
+        "Терапевт",
+        "https://prodoctorov.ru/novosibirsk/lpu/48130-klinika-mrt-ekspert-na-krasnom/vrachi/"
+      ],
+      [
+        "Гордиенко Александр Анатольевич",
+        "Врач УЗИ",
+        "https://prodoctorov.ru/novosibirsk/lpu/48130-klinika-mrt-ekspert-na-krasnom/vrachi/"
+      ],
+      [
+        "Белоножко Ольга Александровна",
+        "Рентгенолог",
+        "https://prodoctorov.ru/novosibirsk/lpu/48130-klinika-mrt-ekspert-na-krasnom/vrachi/"
+      ]
+    ]
+  },
+  "Новосибирск, ул. Якушева, д. 41": {
+    "name": "Клиника «Эксперт»",
+    "doctors": [
+      [
+        "Моисеева Татьяна Анатольевна",
+        "Невролог",
+        "https://prodoctorov.ru/novosibirsk/lpu/37413-klinika-mrt-expert/"
+      ],
+      [
+        "Полякова Дарья Игоревна",
+        "Рентгенолог",
+        "https://prodoctorov.ru/novosibirsk/lpu/37413-klinika-mrt-expert/"
+      ],
+      [
+        "Шевченко Кристина Николаевна",
+        "Рентгенолог",
+        "https://prodoctorov.ru/novosibirsk/lpu/37413-klinika-mrt-expert/"
+      ],
+      [
+        "Гендлина Алина Алексеевна",
+        "Рентгенолог",
+        "https://prodoctorov.ru/novosibirsk/lpu/37413-klinika-mrt-expert/"
+      ],
+      [
+        "Белоножко Ольга Александровна",
+        "Рентгенолог",
+        "https://prodoctorov.ru/novosibirsk/lpu/37413-klinika-mrt-expert/"
+      ]
+    ]
+  },
+  "Новосибирск, ул. Кирова, д. 29": {
+    "name": "Клиника «Мать и дитя»",
+    "doctors": [
+      [
+        "Янковская Светлана Валерьевна",
+        "Эндокринолог",
+        "https://prodoctorov.ru/novosibirsk/lpu/26825-novosibirskiy-centr-reproduktivnoy-mediciny/vrachi/"
+      ],
+      [
+        "Проничева Светлана Викторовна",
+        "Репродуктолог",
+        "https://prodoctorov.ru/novosibirsk/lpu/26825-novosibirskiy-centr-reproduktivnoy-mediciny/vrachi/"
+      ],
+      [
+        "Чурина Анна Олеговна",
+        "Гинеколог",
+        "https://prodoctorov.ru/novosibirsk/lpu/26825-novosibirskiy-centr-reproduktivnoy-mediciny/vrachi/"
+      ],
+      [
+        "Климочкина Яна Евгеньевна",
+        "Акушер",
+        "https://prodoctorov.ru/novosibirsk/lpu/26825-novosibirskiy-centr-reproduktivnoy-mediciny/vrachi/"
+      ],
+      [
+        "Андреева Елена Сергеевна",
+        "Акушер",
+        "https://prodoctorov.ru/novosibirsk/lpu/26825-novosibirskiy-centr-reproduktivnoy-mediciny/vrachi/"
+      ]
+    ]
+  },
+  "Новосибирск, ул. Коммунистическая, д. 17/1": {
+    "name": "Клинический госпиталь «АВИЦЕННА» ГК «Мать и дитя»",
+    "doctors": [
+      [
+        "Покровский Степан Алексеевич",
+        "Онколог",
+        "https://prodoctorov.ru/novosibirsk/lpu/49248-avicenna/vrachi/"
+      ],
+      [
+        "Козлов Андрей Викторович",
+        "Пластический хирург",
+        "https://prodoctorov.ru/novosibirsk/lpu/49248-avicenna/vrachi/"
+      ],
+      [
+        "Васильев Сергей Леонидович",
+        "Проктолог (колопроктолог)",
+        "https://prodoctorov.ru/novosibirsk/lpu/49248-avicenna/vrachi/"
+      ],
+      [
+        "Кутузова Елена Сергеевна",
+        "Репродуктолог",
+        "https://prodoctorov.ru/novosibirsk/lpu/49248-avicenna/vrachi/"
+      ],
+      [
+        "Одинцов Василий Алексеевич",
+        "Гинеколог",
+        "https://prodoctorov.ru/novosibirsk/lpu/49248-avicenna/vrachi/"
+      ]
+    ]
+  },
+  "Новосибирск, ул. Коммунистическая, 17 / ул. Урицкого, 2": {
+    "name": "Перинатальный центр",
+    "doctors": [
+      [
+        "Телина Елена Владимировна",
+        "Акушер",
+        "https://prodoctorov.ru/novosibirsk/lpu/42738-avicenna-na-urickogo/vrachi/"
+      ],
+      [
+        "Подлесная Юлия Геннадиевна",
+        "Акушер",
+        "https://prodoctorov.ru/novosibirsk/lpu/42738-avicenna-na-urickogo/vrachi/"
+      ],
+      [
+        "Алферов Антон Викторович",
+        "Акушер",
+        "https://prodoctorov.ru/novosibirsk/lpu/42738-avicenna-na-urickogo/vrachi/"
+      ],
+      [
+        "Семыкина Мария Дмитриевна",
+        "Акушер",
+        "https://prodoctorov.ru/novosibirsk/lpu/42738-avicenna-na-urickogo/vrachi/"
+      ],
+      [
+        "Демин Сергей Геннадьевич",
+        "Акушер",
+        "https://prodoctorov.ru/novosibirsk/lpu/42738-avicenna-na-urickogo/vrachi/"
+      ]
+    ]
+  }
+}

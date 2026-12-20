@@ -1,0 +1,17 @@
+# Локальные данные, пароли и результаты сборки
+*.dat
+*.dat.*
+*.lock
+*.tmp
+*.csv
+*.json
+!catalog.json
+!doctors.json
+/visits/
+/clinicinfo
+/libclinic.so
+/build/
+/dist/
+/*.spec
+/__pycache__/
+*.pyc
