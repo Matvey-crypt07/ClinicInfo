@@ -87,50 +87,78 @@ class Window(QMainWindow):
         box.addWidget(self.welcome)
         box.addWidget(self.hint)
         box.addSpacing(8)
+        self.linux_pw = field('Пароль входа в Linux')
         self.pw = field('Пароль')
         self.repeat = field('Повторите пароль')
-        for edit in (self.pw,self.repeat):
+        for edit in (self.linux_pw,self.pw,self.repeat):
             edit.setEchoMode(QLineEdit.Password)
             edit.setFixedHeight(46)
             box.addWidget(edit)
-        self.pw.returnPressed.connect(lambda: self.repeat.setFocus() if self.setup else self.enter())
+        self.linux_pw.returnPressed.connect(self.pw.setFocus)
+        self.pw.returnPressed.connect(lambda: self.repeat.setFocus() if (self.setup or self.recovery) else self.enter())
         self.repeat.returnPressed.connect(self.enter)
         self.problem = label('',13,'#ad433a',wrap=True)
         box.addWidget(self.problem)
         self.sign = button('',self.enter,'main')
         self.sign.setFixedHeight(46)
         box.addWidget(self.sign)
+        self.forgot = button('Забыли пароль?',lambda: self.login(False,True),'muted')
+        self.auth_back = button('Вернуться ко входу',lambda: self.login(False),'muted')
+        box.addWidget(self.forgot)
+        box.addWidget(self.auth_back)
         base.addStretch()
         foot = label('Локальное хранилище на этом компьютере',13,GRAY)
         foot.setAlignment(Qt.AlignCenter)
         base.addWidget(foot)
         base.addSpacing(28)
 
-    def login(self, setup):
+    def login(self, setup, recovery=False):
         self.stack.setCurrentWidget(self.auth)
         self.setup = setup
-        self.welcome.setText('Создайте пароль' if setup else 'Вход в ClinicInfo')
-        self.hint.setText('Пароль от 8 до 64 байт для входа в приложение. Сохраните его в надёжном месте.'
-                          if setup else 'Введите пароль, чтобы продолжить работу.')
-        self.sign.setText('Создать и войти' if setup else 'Войти')
+        self.recovery = recovery
+        if recovery:
+            self.welcome.setText('Новый пароль')
+            self.hint.setText('Подтвердите пароль своей учётной записи Linux и задайте новый пароль ClinicInfo. Записи сохранятся.')
+            self.sign.setText('Сохранить и войти')
+        else:
+            self.welcome.setText('Создайте пароль' if setup else 'Вход в ClinicInfo')
+            self.hint.setText('Пароль от 8 до 64 байт для входа в приложение. Сохраните его в надёжном месте.'
+                              if setup else 'Введите пароль, чтобы продолжить работу.')
+            self.sign.setText('Создать и войти' if setup else 'Войти')
         self.problem.hide()
-        self.repeat.setVisible(setup)
+        self.linux_pw.setVisible(recovery)
+        self.pw.setPlaceholderText('Новый пароль ClinicInfo' if recovery else 'Пароль')
+        self.repeat.setVisible(setup or recovery)
+        self.forgot.setVisible(not setup and not recovery)
+        self.auth_back.setVisible(recovery)
+        self.linux_pw.clear()
         self.pw.clear()
         self.repeat.clear()
-        self.pw.setFocus()
+        (self.linux_pw if recovery else self.pw).setFocus()
 
     def enter(self):
         try:
-            if self.setup:
+            if self.recovery:
+                QApplication.setOverrideCursor(Qt.WaitCursor)
+                try:
+                    self.core.request('reset_password',self.linux_pw.text(),self.pw.text(),self.repeat.text())
+                finally:
+                    self.linux_pw.clear()
+                    QApplication.restoreOverrideCursor()
+            elif self.setup:
                 self.core.request('setup',self.pw.text(),self.repeat.text())
             else:
                 self.core.request('login',self.pw.text())
         except ValueError as exc:
             self.problem.setText(str(exc))
             self.problem.show()
-            self.pw.selectAll()
-            self.pw.setFocus()
+            if self.recovery:
+                self.linux_pw.setFocus()
+            else:
+                self.pw.selectAll()
+                self.pw.setFocus()
             return
+        self.linux_pw.clear()
         self.pw.clear()
         self.repeat.clear()
         self.build_main()

@@ -53,6 +53,13 @@ static string dispatch(string cmd, int argc, const char* const* args) {
         loggedIn = true;
         return "";
     }
+    if (cmd == "reset_password") {
+        require(3);
+        loggedIn = false;
+        resetPassword(args[0], args[1], args[2]);
+        loggedIn = true;
+        return "";
+    }
     if (cmd == "login") {
         require(1);
         loggedIn = checkPassword(args[0]);
