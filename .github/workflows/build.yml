@@ -1,0 +1,57 @@
+name: Build ClinicInfo for Linux and Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y libssl-dev libgl1 libxkbcommon-x11-0 libxcb-xinerama0
+          python -m pip install PyQt5 pyinstaller
+          make -j2 check PYTHON=python
+          QT_QPA_PLATFORM=offscreen python -B app.py --check
+          sh build_linux.sh
+          QT_QPA_PLATFORM=offscreen dist/ClinicInfo/ClinicInfo --check
+          cd dist
+          zip -qr ../ClinicInfo-Linux.zip ClinicInfo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ClinicInfo-Linux
+          path: ClinicInfo-Linux.zip
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - name: Compile C++ and test GUI
+        shell: cmd
+        run: |
+          for /f "usebackq tokens=*" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do call "%%i\VC\Auxiliary\Build\vcvars64.bat"
+          call build_windows.bat
+      - name: Test packaged executable
+        shell: pwsh
+        run: |
+          $env:QT_QPA_PLATFORM = 'offscreen'
+          $process = Start-Process -FilePath "dist/ClinicInfo/ClinicInfo.exe" -ArgumentList "--check" -Wait -PassThru
+          if ($process.ExitCode -ne 0) { exit $process.ExitCode }
+      - name: Compress executable and runtime dependencies
+        shell: pwsh
+        run: Compress-Archive -Path dist/ClinicInfo -DestinationPath ClinicInfo-Windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ClinicInfo-Windows
+          path: ClinicInfo-Windows.zip
