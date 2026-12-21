@@ -55,6 +55,7 @@ void Registry::append(const Clinic& item) const {
         writer.add(c);
     }
     writer.add(item);
+    reader.close();
     writer.commit();
 }
 void Registry::replace(uint32_t id, const Clinic* replacement) const {
@@ -76,6 +77,7 @@ void Registry::replace(uint32_t id, const Clinic* replacement) const {
         }
     }
     if (!found) throw runtime_error("Запись не найдена");
+    reader.close();
     writer.commit();
 }
 uint32_t Registry::savePrivate() const {
@@ -89,6 +91,7 @@ uint32_t Registry::savePrivate() const {
             ++count;
         }
     }
+    reader.close();
     writer.commit();
     return count;
 }

@@ -15,6 +15,7 @@ public:
     Header h;
     explicit Reader(const string& path);
     bool next(Clinic& c);
+    void close() { in.close(); }
 };
 class Writer {
     string target, temp;

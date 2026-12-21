@@ -3,8 +3,15 @@
 #include <iomanip>
 #include <sstream>
 #include <cstring>
+#ifdef _WIN32
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#else
 #include <fcntl.h>
 #include <unistd.h>
+#endif
 #include <cstdio>
 using namespace std;
 void putLE(ostream& out, uint32_t v, int bytes) {
@@ -40,6 +47,18 @@ bool Reader::next(Clinic& c) {
     validate(c); --remaining; return true;
 }
 void syncReplace(const string& temp, const string& target) {
+#ifdef _WIN32
+    const auto from = filesystem::path(temp).wstring();
+    const auto to = filesystem::path(target).wstring();
+    HANDLE handle = CreateFileW(from.c_str(), GENERIC_WRITE, FILE_SHARE_READ, nullptr,
+        OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL | FILE_FLAG_OPEN_REPARSE_POINT, nullptr);
+    if (handle == INVALID_HANDLE_VALUE) throw runtime_error("Не удалось открыть временный файл");
+    const BOOL flushed = FlushFileBuffers(handle);
+    CloseHandle(handle);
+    if (!flushed) throw runtime_error("Не удалось синхронизировать файл");
+    if (!MoveFileExW(from.c_str(), to.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH))
+        throw runtime_error("Не удалось сохранить файл. Данные не изменены");
+#else
     int fd = open(temp.c_str(), O_RDONLY);
     if (fd < 0) throw runtime_error("Не удалось открыть временный файл");
     int rc = fsync(fd); close(fd);
@@ -47,6 +66,7 @@ void syncReplace(const string& temp, const string& target) {
     if (rename(temp.c_str(), target.c_str()) != 0) throw runtime_error("Не удалось сохранить файл. Данные не изменены");
     int dir = open(".", O_RDONLY | O_DIRECTORY);
     if (dir >= 0) { fsync(dir); close(dir); }
+#endif
 }
 Writer::Writer(const string& path, Header header) : target(path), temp(path + ".tmp"), h(header) {
     if (filesystem::is_symlink(temp)) throw runtime_error("Недопустимый временный файл");

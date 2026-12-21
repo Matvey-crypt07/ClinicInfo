@@ -87,14 +87,12 @@ class Window(QMainWindow):
         box.addWidget(self.welcome)
         box.addWidget(self.hint)
         box.addSpacing(8)
-        self.linux_pw = field('Пароль входа в Linux')
         self.pw = field('Пароль')
         self.repeat = field('Повторите пароль')
-        for edit in (self.linux_pw,self.pw,self.repeat):
+        for edit in (self.pw,self.repeat):
             edit.setEchoMode(QLineEdit.Password)
             edit.setFixedHeight(46)
             box.addWidget(edit)
-        self.linux_pw.returnPressed.connect(self.pw.setFocus)
         self.pw.returnPressed.connect(lambda: self.repeat.setFocus() if (self.setup or self.recovery) else self.enter())
         self.repeat.returnPressed.connect(self.enter)
         self.problem = label('',13,'#ad433a',wrap=True)
@@ -118,7 +116,7 @@ class Window(QMainWindow):
         self.recovery = recovery
         if recovery:
             self.welcome.setText('Новый пароль')
-            self.hint.setText('Подтвердите пароль своей учётной записи Linux и задайте новый пароль ClinicInfo. Записи сохранятся.')
+            self.hint.setText('Задайте и подтвердите новый пароль. Записи сохранятся.')
             self.sign.setText('Сохранить и войти')
         else:
             self.welcome.setText('Создайте пароль' if setup else 'Вход в ClinicInfo')
@@ -126,24 +124,22 @@ class Window(QMainWindow):
                               if setup else 'Введите пароль, чтобы продолжить работу.')
             self.sign.setText('Создать и войти' if setup else 'Войти')
         self.problem.hide()
-        self.linux_pw.setVisible(recovery)
-        self.pw.setPlaceholderText('Новый пароль ClinicInfo' if recovery else 'Пароль')
+        self.pw.setPlaceholderText('Новый пароль' if recovery else 'Пароль')
+        self.repeat.setPlaceholderText('Подтвердите пароль' if recovery else 'Повторите пароль')
         self.repeat.setVisible(setup or recovery)
         self.forgot.setVisible(not setup and not recovery)
         self.auth_back.setVisible(recovery)
-        self.linux_pw.clear()
         self.pw.clear()
         self.repeat.clear()
-        (self.linux_pw if recovery else self.pw).setFocus()
+        self.pw.setFocus()
 
     def enter(self):
         try:
             if self.recovery:
                 QApplication.setOverrideCursor(Qt.WaitCursor)
                 try:
-                    self.core.request('reset_password',self.linux_pw.text(),self.pw.text(),self.repeat.text())
+                    self.core.request('reset_password',self.pw.text(),self.repeat.text())
                 finally:
-                    self.linux_pw.clear()
                     QApplication.restoreOverrideCursor()
             elif self.setup:
                 self.core.request('setup',self.pw.text(),self.repeat.text())
@@ -152,13 +148,9 @@ class Window(QMainWindow):
         except ValueError as exc:
             self.problem.setText(str(exc))
             self.problem.show()
-            if self.recovery:
-                self.linux_pw.setFocus()
-            else:
-                self.pw.selectAll()
-                self.pw.setFocus()
+            self.pw.selectAll()
+            self.pw.setFocus()
             return
-        self.linux_pw.clear()
         self.pw.clear()
         self.repeat.clear()
         self.build_main()
@@ -725,24 +717,28 @@ class Window(QMainWindow):
                 self.problem.show()
             event.ignore()
         else:
-            self.core.request('lock')
+            self.core.request('close')
             event.accept()
 
 
 if __name__ == '__main__':
-    os.umask(0o077)
+    if os.name != "nt":
+        os.umask(0o077)
     app = QApplication(sys.argv)
     from PyQt5.QtCore import QTranslator, QLibraryInfo, QLockFile
     translator=QTranslator()
     if translator.load('qtbase_ru',QLibraryInfo.location(QLibraryInfo.TranslationsPath)):
         app.installTranslator(translator)
-    folder=Path(sys.executable).resolve().parent/'Данные' if getattr(sys,'frozen',False) else ROOT
-    if "--проверка" in sys.argv:
+    if os.name == 'nt':
+        folder=Path(os.environ.get('LOCALAPPDATA', str(Path.home()/'AppData'/'Local')))/'ClinicInfo'/'Данные'
+    else:
+        folder=Path(sys.executable).resolve().parent/'Данные' if getattr(sys,'frozen',False) else ROOT
+    if '--check' in sys.argv or '--проверка' in sys.argv:
         import tempfile
         sandbox=tempfile.TemporaryDirectory()
         folder=Path(sandbox.name)
     try:
-        folder.mkdir(exist_ok=True,mode=0o700)
+        folder.mkdir(parents=True,exist_ok=True,mode=0o700)
         os.chdir(folder)
         lock=QLockFile(str(folder/'.session.lock'))
         if not lock.tryLock(0):
@@ -757,7 +753,7 @@ if __name__ == '__main__':
         QMessageBox.critical(None,'ClinicInfo',str(error))
         sys.exit(1)
     window.show()
-    if '--проверка' in sys.argv:
+    if '--check' in sys.argv or '--проверка' in sys.argv:
         def check_installation():
             if Path('auth.dat').exists() or MAIN.exists():
                 app.exit(2)
@@ -776,6 +772,21 @@ if __name__ == '__main__':
                 assert len(window.rows)==3
                 window.switch(2)
                 assert window.core.request('stats').endswith('30.00')
+                original = MAIN.read_bytes()
+                window.lock()
+                window.forgot.click()
+                assert window.pw.isVisible() and window.repeat.isVisible()
+                window.pw.setText('new-local-check')
+                window.repeat.setText('new-local-check')
+                window.sign.click()
+                assert window.main and MAIN.read_bytes() == original
+                window.lock()
+                window.pw.setText('local-check')
+                window.sign.click()
+                assert window.problem.isVisible()
+                window.pw.setText('new-local-check')
+                window.sign.click()
+                assert window.main and MAIN.read_bytes() == original
                 print('Проверка пройдена',flush=True)
                 window.close()
             except Exception:

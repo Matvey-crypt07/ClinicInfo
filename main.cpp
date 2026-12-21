@@ -3,6 +3,9 @@
 #include "input.hpp"
 #include <iostream>
 #include <stdexcept>
+#ifdef _WIN32
+#include <windows.h>
+#endif
 using namespace std;
 static void menu() {
     cout << "\n================ АС «Клиники» ================\n"
@@ -15,6 +18,10 @@ static void menu() {
          << "Для отмены ввода: /отмена\n";
 }
 int main() {
+#ifdef _WIN32
+    SetConsoleCP(CP_UTF8);
+    SetConsoleOutputCP(CP_UTF8);
+#endif
     cout << "АС «Клиники» — обработка сведений клиник\n";
     try {
         startSession();

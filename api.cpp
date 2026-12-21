@@ -54,9 +54,9 @@ static string dispatch(string cmd, int argc, const char* const* args) {
         return "";
     }
     if (cmd == "reset_password") {
-        require(3);
+        require(2);
         loggedIn = false;
-        resetPassword(args[0], args[1], args[2]);
+        resetPassword(args[0], args[1]);
         loggedIn = true;
         return "";
     }
@@ -67,6 +67,7 @@ static string dispatch(string cmd, int argc, const char* const* args) {
         return "";
     }
     if (cmd == "lock") { loggedIn = false; return ""; }
+    if (cmd == "close") { loggedIn = false; started = false; stopSession(); return ""; }
     if (!loggedIn) throw runtime_error("Сначала войдите в программу");
     Registry reg;
     if (cmd == "new" || cmd == "demo") {
@@ -129,7 +130,12 @@ static string dispatch(string cmd, int argc, const char* const* args) {
     } else throw runtime_error("Неизвестная команда");
     return "";
 }
-extern "C" const char* clinic_call(const char* cmd, int argc, const char* const* args) noexcept {
+#ifdef _WIN32
+#define CLINIC_EXPORT __declspec(dllexport)
+#else
+#define CLINIC_EXPORT
+#endif
+extern "C" CLINIC_EXPORT const char* clinic_call(const char* cmd, int argc, const char* const* args) noexcept {
     static thread_local string answer;
     try {
         answer = "+" + dispatch(cmd, argc, args);

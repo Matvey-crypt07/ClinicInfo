@@ -63,16 +63,26 @@ def run():
     assert call('private')=='2' and len(SECOND.read_bytes())==679
     assert MAIN.read_bytes()==original
     print('К07   OK   Две частные клиники, исходный файл неизменен')
-    # Без подтверждения текущей учётной записи восстановление запрещено.
+    # Сброс доступен в локальном каталоге владельца, без пароля ОС.
     auth_before=auth.read_bytes()
     private_before=SECOND.read_bytes()
     call('lock')
-    reject(lambda:call('reset_password','','new-pass-test','different'), 'не совпадают')
-    reject(lambda:call('reset_password','','new-pass-test','new-pass-test'), 'подтвердить')
-    assert auth.read_bytes()==auth_before and MAIN.read_bytes()==original and SECOND.read_bytes()==private_before
+    reject(lambda:call('reset_password','new-pass-test','different'), 'не совпадают')
+    reject(lambda:call('reset_password','short','short'), 'Длина')
+    assert auth.read_bytes()==auth_before
     reject(core.view,'войдите')
+    if os.name != 'nt':
+        auth.chmod(0o666)
+        reject(lambda:call('reset_password','new-pass-test','new-pass-test'),'владельцу')
+        auth.chmod(0o600)
+    call('reset_password','new-pass-test','new-pass-test')
+    assert auth.read_bytes()!=auth_before and MAIN.read_bytes()==original and SECOND.read_bytes()==private_before
+    call('lock')
+    reject(lambda:call('login',pw),'Неверный')
+    pw='new-pass-test'
+    initial=auth.read_bytes()
     call('login',pw)
-    print('Восстановление   OK   Отказ без системного пароля, оба журнала сохранены')
+    print('Восстановление   OK   Новый пароль, старый не подходит, оба журнала сохранены')
     assert ids(core.view(True)[2])==[1,3]
     print('К08   OK   Повторное чтение ID 1 и 3')
     assert ids(core.view(sort=5)[2])==[3,1,2]
@@ -170,8 +180,8 @@ def run():
     cli = Path('console')
     cli.mkdir()
     def session(lines):
-        return subprocess.run([str(ROOT/'clinicinfo')], input='\n'.join(lines)+'\n',
-            cwd=cli, capture_output=True, text=True, timeout=15, check=True).stdout
+        return subprocess.run([str(ROOT/('clinicinfo.exe' if os.name == 'nt' else 'clinicinfo'))], input='\n'.join(lines)+'\n',
+            cwd=cli, capture_output=True, text=True, encoding="utf-8", timeout=15, check=True).stdout
     s = session([pw,pw,pw,'1','2026-11','0','3','Проверка','Улица', '1','4','28','0'])
     assert 'Запись добавлена' in s
     previous = (cli/MAIN).read_bytes()
@@ -214,6 +224,7 @@ def run():
     assert output['Клиники'][0]['№']==1 and 'ID' not in output['Клиники'][0]
     assert sheet[1][1]=='1' and sheet[2][1]=='2'
     print('Врачи   OK   Справочник, сводка, коды визитов, проверка месяца, повторы, экспорт')
+    call('close')
 
 
 if __name__ == '__main__':

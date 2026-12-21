@@ -41,6 +41,7 @@ void addClinic() {
     Reader rd(MAIN_FILE);
     Clinic t; uint32_t key=0;
     while (rd.next(t)) key=max(key,t.id);
+    rd.close();
     Clinic c=readClinic();
     c.id=key+1;
     Registry{}.append(c);
@@ -55,6 +56,8 @@ void changeClinic(bool remove) {
     Reader chosen(MAIN_FILE);
     while(row--) if (!chosen.next(c)) throw runtime_error("Запись не найдена");
     auto id=c.id;
+    rd.close();
+    chosen.close();
     Registry reg;
     printHeader();
     printClinic(c);

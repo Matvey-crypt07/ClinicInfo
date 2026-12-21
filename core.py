@@ -14,7 +14,8 @@ COLUMNS = ('№', 'Клиника', 'Адрес', 'Собственность', 
 
 class Core:
     def __init__(self):
-        function = CDLL(str(ROOT / 'libclinic.so')).clinic_call
+        self.library = CDLL(str(ROOT / ('clinic.dll' if os.name == 'nt' else 'libclinic.so')))
+        function = self.library.clinic_call
         function.argtypes = [c_char_p, c_int, POINTER(c_char_p)]
         function.restype = c_char_p
         self.call = function

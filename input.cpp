@@ -2,8 +2,12 @@
 #include "clinic.hpp"
 #include <iostream>
 #include <stdexcept>
+#ifdef _WIN32
+#include <windows.h>
+#else
 #include <termios.h>
 #include <unistd.h>
+#endif
 using namespace std;
 string line(const string& prompt, bool cancel) {
     cout << prompt << flush;
@@ -40,15 +44,23 @@ bool confirm(const string& prompt) {
     }
 }
 string password(const string& prompt) {
+#ifdef _WIN32
+    HANDLE input = GetStdHandle(STD_INPUT_HANDLE);
+    DWORD old = 0;
+    bool changed = GetConsoleMode(input, &old) && SetConsoleMode(input, old & ~ENABLE_ECHO_INPUT);
+    auto restore = [&] { if (changed) SetConsoleMode(input, old); };
+#else
     termios old{}, hidden{};
     bool changed = isatty(STDIN_FILENO) && tcgetattr(STDIN_FILENO, &old) == 0;
     if (changed) { hidden = old; hidden.c_lflag &= ~ECHO; changed = tcsetattr(STDIN_FILENO, TCSAFLUSH, &hidden) == 0; }
+    auto restore = [&] { if (changed) tcsetattr(STDIN_FILENO, TCSANOW, &old); };
+#endif
     try {
         string s = line(prompt, false);
-        if (changed) { tcsetattr(STDIN_FILENO, TCSANOW, &old); cout << '\n'; }
+        if (changed) { restore(); cout << '\n'; }
         return s;
     } catch (...) {
-        if (changed) tcsetattr(STDIN_FILENO, TCSANOW, &old);
+        restore();
         throw;
     }
 }
