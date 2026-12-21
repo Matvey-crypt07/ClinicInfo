@@ -1,7 +1,6 @@
 #pragma once
 #include <cstdint>
 #include <string>
-using namespace std;
 struct Clinic {
     uint32_t id{};
     char name[128]{};
@@ -9,7 +8,7 @@ struct Clinic {
     uint8_t ownership{};
     uint32_t doctors{}, visits{};
 };
-string trim(string s);
+std::string trim(std::string s);
 void validate(const Clinic& c);
 void printClinic(const Clinic& c);
 void printHeader();

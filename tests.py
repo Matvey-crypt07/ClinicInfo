@@ -208,7 +208,7 @@ def run():
     assert ignored==1 and rs[0][2:4]==[1,3]
     saved=visits.save_report(core,period,name,addr,owner,rs,'csv',None)
     assert visits.read_saved(period,saved)==('csv',rs)
-    assert 'TEST_CODE' not in visits.detail_path(period,saved).read_text()
+    assert 'TEST_CODE' not in visits.detail_path(period,saved).read_text(encoding='utf-8')
     assert visits.save_report(core,period,name,addr,owner,rs,'csv',saved)==saved
     assert len(core.view(name=name)[2])==1
     for bad in [header+entry+'1;P1\n'+entry+'1;P2\n',
@@ -220,7 +220,7 @@ def run():
     inp.write_bytes(('Врач;Специальность;Приёмы;Люди\n'+entry+'11;8\n').encode('cp1251'))
     assert visits.read_csv(inp,period)[1][0][2:4]==[8,11]
     export_json('out.json',period,[saved])
-    output=json.loads(Path('out.json').read_text())
+    output=json.loads(Path('out.json').read_text(encoding='utf-8'))
     assert output['Клиники'][0]['№']==1 and 'ID' not in output['Клиники'][0]
     assert sheet[1][1]=='1' and sheet[2][1]=='2'
     print('Врачи   OK   Справочник, сводка, коды визитов, проверка месяца, повторы, экспорт')

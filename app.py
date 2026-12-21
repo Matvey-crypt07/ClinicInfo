@@ -113,6 +113,7 @@ class Window(QMainWindow):
     def login(self, setup, recovery=False):
         self.stack.setCurrentWidget(self.auth)
         self.setup = setup
+        self.hint.setVisible(not setup)
         self.recovery = recovery
         if recovery:
             self.welcome.setText('Новый пароль')
@@ -120,7 +121,7 @@ class Window(QMainWindow):
             self.sign.setText('Сохранить и войти')
         else:
             self.welcome.setText('Создайте пароль' if setup else 'Вход в ClinicInfo')
-            self.hint.setText('Пароль от 8 до 64 байт для входа в приложение. Сохраните его в надёжном месте.'
+            self.hint.setText(''
                               if setup else 'Введите пароль, чтобы продолжить работу.')
             self.sign.setText('Создать и войти' if setup else 'Войти')
         self.problem.hide()
@@ -268,14 +269,13 @@ class Window(QMainWindow):
         self.none = label('',15,GRAY,wrap=True)
         self.none.setAlignment(Qt.AlignCenter)
         card.addWidget(self.none,1)
-        self.source = button('Источник',self.open_source,'muted','link')
         self.add_place = button('В журнал',self.from_place,'main','plus')
         self.chosen = label('',13,GRAY,wrap=True)
         self.chosen.setSizePolicy(QSizePolicy.Ignored,QSizePolicy.Preferred)
         self.staff = button('Врачи',lambda:self.doctor_list(False),'pale')
         self.before=button('Назад',lambda:self.find_places(offset=self.cat_offset-25),'muted')
         self.after=button('Далее',lambda:self.find_places(offset=self.cat_offset+25),'muted')
-        r = row(card,self.chosen,self.before,self.after,self.source,self.staff,self.add_place)
+        r = row(card,self.chosen,self.before,self.after,self.staff,self.add_place)
         r.setStretch(0,1)
         self.credit = label('',13,GRAY)
         self.license = button('© Участники OpenStreetMap, ODbL',lambda: webbrowser.open(
@@ -347,7 +347,6 @@ class Window(QMainWindow):
         i = self.places.currentRow()
         valid = 0 <= i < len(self.filtered)
         self.staff.setEnabled(valid)
-        self.source.setEnabled(valid)
         self.add_place.setEnabled(valid)
         if valid:
             entry = self.filtered[i]
@@ -379,13 +378,6 @@ class Window(QMainWindow):
             self.saved.setCurrentIndex(1 if self.sender().source == 1 else 2)
             self.load_catalog()
             self.message(f'Получено адресов — {len(rows)}')
-
-    def open_source(self):
-        url = self.filtered[self.places.currentRow()][3]
-        if urlparse(url).scheme == 'https' and urlparse(url).hostname in {
-          'novo-sibirsk.ru','www.zdravitsa.ru','sanitas.ru','www.openstreetmap.org',
-          'gooddoctors.ru','mo-zdorovie.tomsk.ru'}:
-            webbrowser.open(url)
 
     def from_place(self,*unused):
         i = self.places.currentRow()
@@ -733,6 +725,9 @@ if __name__ == '__main__':
         folder=Path(os.environ.get('LOCALAPPDATA', str(Path.home()/'AppData'/'Local')))/'ClinicInfo'/'Данные'
     else:
         folder=Path(sys.executable).resolve().parent/'Данные' if getattr(sys,'frozen',False) else ROOT
+        if os.environ.get('CLINICINFO_DATA_DIR'):
+            folder=Path(os.environ['CLINICINFO_DATA_DIR']).resolve()
+    original_cwd = Path.cwd()
     if '--check' in sys.argv or '--проверка' in sys.argv:
         import tempfile
         sandbox=tempfile.TemporaryDirectory()
@@ -759,10 +754,11 @@ if __name__ == '__main__':
                 app.exit(2)
                 return
             try:
+                assert not window.hint.isVisible()
                 window.pw.setText('local-check')
                 window.repeat.setText('local-check')
                 window.sign.click()
-                assert window.main and window.filtered
+                assert window.main and window.filtered and not hasattr(window, 'source')
                 d=Doctors(window,window.filtered[0])
                 assert d.public
                 d.show_demo()
@@ -796,4 +792,7 @@ if __name__ == '__main__':
         QTimer.singleShot(100,check_installation)
     code=app.exec_()
     lock.unlock()
+    if '--check' in sys.argv or '--проверка' in sys.argv:
+        os.chdir(original_cwd)
+        sandbox.cleanup()
     sys.exit(code)
