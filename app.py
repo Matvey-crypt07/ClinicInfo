@@ -793,6 +793,11 @@ if __name__ == '__main__':
     code=app.exec_()
     lock.unlock()
     if '--check' in sys.argv or '--проверка' in sys.argv:
+        if code != 0:
+            try:
+                window.core.request('close')
+            except ValueError:
+                pass
         os.chdir(original_cwd)
         sandbox.cleanup()
     sys.exit(code)

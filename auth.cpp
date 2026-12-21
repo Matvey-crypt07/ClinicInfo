@@ -114,26 +114,40 @@ void registerUser(const string& pass, const string& confirmation) {
 }
 #ifdef _WIN32
 // На Windows данные GUI находятся в личной папке LocalAppData.
-// Дополнительно проверяем владельца файла и каталога по SID текущей учётной записи.
+// Владельцем созданных файлов может быть как пользователь, так и SID
+// владельца по умолчанию из токена Windows (например, при повышении прав).
 static bool ownedByCurrentUser(const wchar_t* name, bool directory) {
     DWORD attrs = GetFileAttributesW(name);
     if (attrs == INVALID_FILE_ATTRIBUTES || (attrs & FILE_ATTRIBUTE_REPARSE_POINT) ||
         ((attrs & FILE_ATTRIBUTE_DIRECTORY) != 0) != directory) return false;
     HANDLE token = nullptr;
     if (!OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &token)) return false;
-    DWORD size = 0;
-    GetTokenInformation(token, TokenUser, nullptr, 0, &size);
-    vector<unsigned char> data(size);
-    bool ok = size && GetTokenInformation(token, TokenUser, data.data(), size, &size);
+    auto readToken = [&](TOKEN_INFORMATION_CLASS kind) {
+        DWORD size = 0;
+        GetTokenInformation(token, kind, nullptr, 0, &size);
+        vector<unsigned char> data(size);
+        if (!size || !GetTokenInformation(token, kind, data.data(), size, &size))
+            data.clear();
+        return data;
+    };
+    auto user = readToken(TokenUser);
+    auto defaultOwner = readToken(TokenOwner);
     CloseHandle(token);
-    if (!ok) return false;
+    if (user.empty()) return false;
     PSID owner = nullptr;
     PSECURITY_DESCRIPTOR descriptor = nullptr;
     auto absolute = (directory ? filesystem::current_path() : filesystem::absolute(filesystem::path(name))).wstring();
     DWORD rc = GetNamedSecurityInfoW(absolute.data(), SE_FILE_OBJECT,
         OWNER_SECURITY_INFORMATION, &owner, nullptr, nullptr, nullptr, &descriptor);
     bool owned = rc == ERROR_SUCCESS && owner &&
-        EqualSid(owner, reinterpret_cast<TOKEN_USER*>(data.data())->User.Sid);
+        EqualSid(owner, reinterpret_cast<TOKEN_USER*>(user.data())->User.Sid);
+    // Не доверяем произвольным группам: только штатному владельцу токена,
+    // если эта группа действительно включена в текущем сеансе.
+    if (!owned && rc == ERROR_SUCCESS && owner && !defaultOwner.empty() &&
+        EqualSid(owner, reinterpret_cast<TOKEN_OWNER*>(defaultOwner.data())->Owner)) {
+        BOOL member = FALSE;
+        owned = CheckTokenMembership(nullptr, owner, &member) && member;
+    }
     if (descriptor) LocalFree(descriptor);
     return owned;
 }

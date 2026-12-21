@@ -23,8 +23,7 @@ def ids(rows):
     return [int(x[0]) for x in rows]
 
 
-def run():
-    core = Core()
+def run(core):
     call = core.request
     pw = 'pass-for-test'
     auth = Path('auth.dat')
@@ -224,7 +223,6 @@ def run():
     assert output['Клиники'][0]['№']==1 and 'ID' not in output['Клиники'][0]
     assert sheet[1][1]=='1' and sheet[2][1]=='2'
     print('Врачи   OK   Справочник, сводка, коды визитов, проверка месяца, повторы, экспорт')
-    call('close')
 
 
 if __name__ == '__main__':
@@ -233,7 +231,13 @@ if __name__ == '__main__':
     here = Path.cwd()
     with tempfile.TemporaryDirectory() as testdir:
         os.chdir(testdir)
+        core = Core()
         try:
-            run()
+            run(core)
         finally:
+            # Освобождаем дескриптор Windows даже при падении теста.
+            try:
+                core.request('close')
+            except ValueError:
+                pass
             os.chdir(here)
